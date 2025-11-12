@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra 50 Câu: Hóa Sinh Chuyển Hóa Chung</title>
+    
+    <style>
+        /* Sửa lỗi font: ưu tiên font Times New Roman, sau đó là các font serif phổ biến */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.7;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #8b0000;
+            border-bottom: 3px solid #8b0000;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #004d40;
+            margin-top: 40px;
+            padding: 12px 18px;
+            background-color: #e0f2f1;
+            border-left: 6px solid #004d40;
+            border-radius: 4px;
+            font-size: 1.4em;
+        }
+        .question {
+            margin-bottom: 30px;
+            padding: 25px;
+            border: 1px solid #c8e6c9;
+            border-radius: 8px;
+            background-color: #ffffff;
+            transition: box-shadow 0.3s;
+        }
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 18px;
+            color: #333;
+            font-size: 1.1em;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 12px;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .options label:hover {
+            background-color: #f5f5f5;
+            border-color: #bdbdbd;
+        }
+        .options input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.1);
+        }
+        .explanation-box {
+            margin-top: 25px;
+            padding: 18px;
+            background-color: #fff3cd; /* Vàng nhạt cho giải thích */
+            border: 1px solid #ffeeba;
+            border-radius: 5px;
+            color: #856404;
+            font-size: 0.95em;
+            display: none; /* Mặc định ẩn giải thích */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .answer-key {
+            font-weight: bold;
+            margin-right: 8px;
+            color: #004d40;
+        }
+        .level {
+            display: inline-block;
+            margin-left: 10px;
+            font-size: 0.8em;
+            padding: 4px 10px;
+            border-radius: 14px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+        }
+        .level-N { background-color: #0c5460; } /* Nhận biết */
+        .level-TH { background-color: #856404; } /* Thông hiểu */
+        .level-VD { background-color: #721c24; } /* Vận dụng */
+
+        /* Nhóm nút điều khiển ở đầu/cuối trang */
+        .button-group {
+            margin: 40px 0 20px 0;
+            display: flex;
+            gap: 15px; /* Khoảng cách giữa các nút */
+        }
+        .grade-button, .reset-button {
+            padding: 18px 25px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            text-align: center;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            flex-grow: 1;
+        }
+        .grade-button {
+            background-color: #007bff;
+        }
+        .grade-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        .reset-button {
+            background-color: #6c757d;
+        }
+        .reset-button:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* Vùng kết quả */
+        #result {
+            margin: 30px 0;
+            padding: 25px;
+            border: 3px solid #28a745; /* Xanh lá cây cho kết quả tốt */
+            border-radius: 10px;
+            background-color: #e6ffed;
+            font-size: 1.4em;
+            font-weight: bold;
+            text-align: center;
+            display: none; /* Mặc định ẩn */
+        }
+        #result span {
+            color: #dc3545;
+        }
+        /* Class để đánh dấu đáp án đúng của người dùng */
+        .correct-answer-user {
+            color: #28a745;
+            font-weight: bold;
+            border: 2px solid #28a745 !important;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        /* Class để đánh dấu câu trả lời sai của người dùng */
+        .incorrect-answer-user {
+            color: #dc3545;
+            font-weight: bold;
+            border: 2px solid #dc3545 !important;
+            padding: 5px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>50 CÂU HỎI TRẮC NGHIỆM HÓA SINH: CHUYỂN HÓA CHUNG</h1>
+    <p style="text-align: center; font-size: 0.95em; color: #666; margin-bottom: 25px;">
+        (N - Nhận biết, TH - Thông hiểu, VD - Vận dụng)
+    </p>
+
+    <div id="result"></div>
+    
+    <div class="button-group">
+        <button class="grade-button" onclick="gradeQuiz()">CHẤM ĐIỂM VÀ XEM KẾT QUẢ</button>
+        <button class="reset-button" onclick="resetQuiz()">LÀM LẠI BÀI</button>
+    </div>
+
+    <h2>I. NHẬN BIẾT (20 CÂU)</h2>
+
+    <div class="question" id="q1" data-level="N">
+        <p class="question-text">Câu 1 <span class="level level-N">N</span>: Hợp chất nào được coi là "đồng tiền năng lượng" phổ biến nhất, có chứa liên kết phosphat giàu năng lượng trong tế bào?</p>
+        <div class="options">
+            <label><input type="radio" name="q1" value="A" data-correct="true"> A. ATP</label>
+            <label><input type="radio" name="q1" value="B"> B. cAMP</label>
+            <label><input type="radio" name="q1" value="C"> C. NAD+</label>
+            <label><input type="radio" name="q1" value="D"> D. Acid Uric</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án A:</span> **Giải thích:** ATP (Adenosin Triphosphat) được coi là hợp chất cung cấp năng lượng tức thời cho hầu hết các hoạt động sống của tế bào.
+        </div>
+    </div>
+
+    <div class="question" id="q2" data-level="N">
+        <p class="question-text">Câu 2 <span class="level level-N">N</span>: Phản ứng sinh học nào sau đây là phản ứng **khử**?</p>
+        <div class="options">
+            <label><input type="radio" name="q2" value="A"> A. Mất electron (e-)</label>
+            <label><input type="radio" name="q2" value="B" data-correct="true"> B. Nhận electron (e-) hoặc Hydro (H)</label>
+            <label><input type="radio" name="q2" value="C"> C. Thủy phân (Hydrolysis)</label>
+            <label><input type="radio" name="q2" value="D"> D. Phosphoryl hóa</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Khử là quá trình nhận thêm điện tử (electron) hoặc nguyên tử Hydro (H). Oxy hóa là quá trình ngược lại (mất e-/H).
+        </div>
+    </div>
+
+    <div class="question" id="q3" data-level="N">
+        <p class="question-text">Câu 3 <span class="level level-N">N</span>: Chu trình Krebs (Chu trình Acid citric) chủ yếu diễn ra ở đâu trong tế bào nhân chuẩn?</p>
+        <div class="options">
+            <label><input type="radio" name="q3" value="A"> A. Nhân tế bào</label>
+            <label><input type="radio" name="q3" value="B" data-correct="true"> B. Ty thể (Mitochondria)</label>
+            <label><input type="radio" name="q3" value="C"> C. Tế bào chất (Cytosol)</label>
+            <label><input type="radio" name="q3" value="D"> D. Mạng lưới nội chất</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Các enzym của Chu trình Krebs nằm trong chất nền (matrix) của ty thể.
+        </div>
+    </div>
+
+    <div class="question" id="q4" data-level="N">
+        <p class="question-text">Câu 4 <span class="level level-N">N</span>: Sản phẩm trực tiếp giàu năng lượng (không phải ATP) được tạo ra nhiều nhất trong Chu trình Krebs là gì?</p>
+        <div class="options">
+            <label><input type="radio" name="q4" value="A"> A. Acetyl-CoA</label>
+            <label><input type="radio" name="q4" value="B" data-correct="true"> B. NADH/H+</label>
+            <label><input type="radio" name="q4" value="C"> C. Citrate</label>
+            <label><input type="radio" name="q4" value="D"> D. GTP</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Mỗi vòng Krebs tạo ra 3 NADH và 1 FADH2 (các chất khử mạnh), sau đó chúng đi vào Chuỗi hô hấp để tạo ra phần lớn ATP của tế bào.
+        </div>
+    </div>
+
+    <div class="question" id="q5" data-level="N">
+        <p class="question-text">Câu 5 <span class="level level-N">N</span>: Enzym có bản chất hóa học chủ yếu là gì?</p>
+        <div class="options">
+            <label><input type="radio" name="q5" value="A"> A. Lipid</label>
+            <label><input type="radio" name="q5" value="B" data-correct="true"> B. Protein</label>
+            <label><input type="radio" name="q5" value="C"> C. Glucid</label>
+            <label><input type="radio" name="q5" value="D"> D. Acid nucleic</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Hầu hết các enzym là protein. Một số ít là RNA (Ribozyme).
+        </div>
+    </div>
+
+    <div class="question" id="q6" data-level="N">
+        <p class="question-text">Câu 6 <span class="level level-N">N</span>: Enzym nào thuộc nhóm **Transferase**?</p>
+        <div class="options">
+            <label><input type="radio" name="q6" value="A"> A. Oxidase</label>
+            <label><input type="radio" name="q6" value="B"> B. Hydrolase</label>
+            <label><input type="radio" name="q6" value="C" data-correct="true"> C. Kinase (chuyển nhóm Phosphat)</label>
+            <label><input type="radio" name="q6" value="D"> D. Mutase</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Kinase xúc tác phản ứng chuyển nhóm Phosphat (chuyển nhóm) từ ATP sang cơ chất hoặc ngược lại, do đó thuộc nhóm Transferase.
+        </div>
+    </div>
+
+    <div class="question" id="q7" data-level="N">
+        <p class="question-text">Câu 7 <span class="level level-N">N</span>: Hormon nào sau đây có bản chất là **protein/peptide**?</p>
+        <div class="options">
+            <label><input type="radio" name="q7" value="A"> A. Testosteron</label>
+            <label><input type="radio" name="q7" value="B"> B. Cortisol</label>
+            <label><input type="radio" name="q7" value="C" data-correct="true"> C. Insulin</label>
+            <label><input type="radio" name="q7" value="D"> D. Thyroxin (T4)</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Insulin là hormon peptide được tổng hợp và tiết ra từ tuyến tụy. Testosteron và Cortisol là steroid, T4 là dẫn xuất acid amin.
+        </div>
+    </div>
+
+    <div class="question" id="q8" data-level="N">
+        <p class="question-text">Câu 8 <span class="level level-N">N</span>: Hormon nào sau đây có bản chất là **steroid**?</p>
+        <div class="options">
+            <label><input type="radio" name="q8" value="A"> A. Glucagon</label>
+            <label><input type="radio" name="q8" value="B" data-correct="true"> B. Aldosteron</label>
+            <label><input type="radio" name="q8" value="C"> C. Adrenalin</label>
+            <label><input type="radio" name="q8" value="D"> D. Hormon tăng trưởng (GH)</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Aldosteron (tuyến thượng thận) được tổng hợp từ cholesterol, thuộc nhóm hormon steroid.
+        </div>
+    </div>
+
+    <div class="question" id="q9" data-level="N">
+        <p class="question-text">Câu 9 <span class="level level-N">N</span>: Thụ thể của hormon Thyroid (T3, T4) nằm chủ yếu ở đâu trong tế bào?</p>
+        <div class="options">
+            <label><input type="radio" name="q9" value="A"> A. Màng tế bào</label>
+            <label><input type="radio" name="q9" value="B" data-correct="true"> B. Nhân tế bào</label>
+            <label><input type="radio" name="q9" value="C"> C. Ty thể</label>
+            <label><input type="radio" name="q9" value="D"> D. Ribosom</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Hormon T3/T4 có khả năng khuếch tán qua màng và liên kết với thụ thể bên trong (chủ yếu là nhân tế bào) để điều hòa sự biểu hiện gen.
+        </div>
+    </div>
+
+    <div class="question" id="q10" data-level="N">
+        <p class="question-text">Câu 10 <span class="level level-N">N</span>: Phản ứng nào sau đây được gọi là phản ứng **Phosphoryl hóa cơ chất**?</p>
+        <div class="options">
+            <label><input type="radio" name="q10" value="A"> A. Tổng hợp ATP nhờ Chuỗi hô hấp</label>
+            <label><input type="radio" name="q10" value="B" data-correct="true"> B. Tổng hợp ATP từ ADP và 1,3-Bisphosphoglycerat</label>
+            <label><input type="radio" name="q10" value="C"> C. Tiêu thụ ATP bởi Hexokinase</label>
+            <label><input type="radio" name="q10" value="D"> D. Thủy phân Glycogen</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Phosphoryl hóa cơ chất là sự hình thành ATP bằng cách chuyển trực tiếp nhóm Phosphat giàu năng lượng từ một cơ chất khác (ví dụ: 1,3-BPG) sang ADP, không cần đến chuỗi hô hấp.
+        </div>
+    </div>
+
+    <div class="question" id="q11" data-level="N">
+        <p class="question-text">Câu 11 <span class="level level-N">N</span>: Enzym thuộc nhóm nào xúc tác cho phản ứng phân cắt một cơ chất mà **không cần nước** (không phải thủy phân) và thường tạo ra liên kết đôi?</p>
+        <div class="options">
+            <label><input type="radio" name="q11" value="A"> A. Ligase</label>
+            <label><input type="radio" name="q11" value="B" data-correct="true"> B. Lyase</label>
+            <label><input type="radio" name="q11" value="C"> C. Isomerase</label>
+            <label><input type="radio" name="q11" value="D"> D. Oxydoreductase</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Lyase là enzym cắt các liên kết $C-C, C-O, C-N$ và các liên kết khác bằng các cơ chế khác ngoài thủy phân hoặc oxy hóa, thường kèm theo sự hình thành liên kết đôi.
+        </div>
+    </div>
+
+    <div class="question" id="q12" data-level="N">
+        <p class="question-text">Câu 12 <span class="level level-N">N</span>: Hợp chất nào đóng vai trò là "ngã ba" kết nối chuyển hóa Glucid, Lipid, và Protid, vì nó là sản phẩm cuối của thoái hóa Glucid/Acid béo/một số Acid amin?</p>
+        <div class="options">
+            <label><input type="radio" name="q12" value="A"> A. Pyruvat</label>
+            <label><input type="radio" name="q12" value="B"> B. Glycerol</label>
+            <label><input type="radio" name="q12" value="C" data-correct="true"> C. Acetyl-CoA</label>
+            <label><input type="radio" name="q12" value="D"> D. Acid lactic</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Acetyl-CoA là đơn vị 2 carbon trung tâm, có thể đi vào Chu trình Krebs, hoặc dùng để tổng hợp Acid béo, Thể Ceton, v.v.
+        </div>
+    </div>
+
+    <div class="question" id="q13" data-level="N">
+        <p class="question-text">Câu 13 <span class="level level-N">N</span>: Chất nào sau đây là chất ức chế đặc hiệu ở **Vị trí III** (Cytochrom oxidase) của chuỗi hô hấp?</p>
+        <div class="options">
+            <label><input type="radio" name="q13" value="A"> A. Rotenon</label>
+            <label><input type="radio" name="q13" value="B"> B. Oligomycin</label>
+            <label><input type="radio" name="q13" value="C" data-correct="true"> C. CO (Carbon Monoxide)</label>
+            <label><input type="radio" name="q13" value="D"> D. DNP (2,4-Dinitrophenol)</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** CO (và CN-, H2S) ức chế phức hợp Cytochrom oxidase (Phức hợp IV), ngăn chặn sự truyền điện tử cuối cùng đến O2 (Vị trí III theo tài liệu cũ).
+        </div>
+    </div>
+
+    <div class="question" id="q14" data-level="N">
+        <p class="question-text">Câu 14 <span class="level level-N">N</span>: Lớp phospholipid bao quanh enzym chuyển hóa thuốc ở microsom (Hệ thống Cytochrom P450) có ý nghĩa gì?</p>
+        <div class="options">
+            <label><input type="radio" name="q14" value="A"> A. Cung cấp năng lượng ATP</label>
+            <label><input type="radio" name="q14" value="B" data-correct="true"> B. Giúp hydroxyl hóa các chất không tan trong nước (chất thơm)</label>
+            <label><input type="radio" name="q14" value="C"> C. Cố định enzym vào màng tế bào</label>
+            <label><input type="radio" name="q14" value="D"> D. Ngăn chặn sự cảm ứng enzym</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Phospholipid tạo môi trường kị nước để các enzym hydroxyl hóa các chất không phân cực, giúp tăng tính tan và dễ đào thải.
+        </div>
+    </div>
+
+    <div class="question" id="q15" data-level="N">
+        <p class="question-text">Câu 15 <span class="level level-N">N</span>: Chất nào sau đây được xếp vào nhóm **hormon tại chỗ** (local hormone), có tác dụng trên các tế bào gần nơi chúng được tạo ra?</p>
+        <div class="options">
+            <label><input type="radio" name="q15" value="A"> A. Cortisol</label>
+            <label><input type="radio" name="q15" value="B"> B. Insulin</label>
+            <label><input type="radio" name="q15" value="C" data-correct="true"> C. Prostaglandin (Eicosanoid)</label>
+            <label><input type="radio" name="q15" value="D"> D. T3, T4</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Prostaglandin, Leucotrien, Thromboxan thuộc nhóm Eicosanoid, là các hormon tại chỗ có tác dụng gần nơi sản xuất.
+        </div>
+    </div>
+
+    <div class="question" id="q16" data-level="N">
+        <p class="question-text">Câu 16 <span class="level level-N">N</span>: **Chất phá ghép** trong hô hấp tế bào có tác dụng gì?</p>
+        <div class="options">
+            <label><input type="radio" name="q16" value="A"> A. Ngăn cản sự vận chuyển điện tử</label>
+            <label><input type="radio" name="q16" value="B"> B. Ức chế enzym tổng hợp ATP (ATP Synthase)</label>
+            <label><input type="radio" name="q16" value="C" data-correct="true"> C. Cắt đứt sự ghép cặp giữa oxy hóa và phosphoryl hóa, năng lượng thoát ra dưới dạng nhiệt</label>
+            <label><input type="radio" name="q16" value="D"> D. Ức chế sự vận chuyển H+ qua màng ty thể</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Chất phá ghép (như DNP) làm $H^+$ quay ngược lại chất nền ty thể mà không đi qua ATP Synthase, năng lượng không được tích lũy vào ATP mà giải phóng dưới dạng nhiệt.
+        </div>
+    </div>
+
+    <div class="question" id="q17" data-level="N">
+        <p class="question-text">Câu 17 <span class="level level-N">N</span>: Phân tử nào sau đây là coenzym của các enzym Dehydrogenase (trong chu trình Krebs) tham gia vận chuyển Hydro (H)?</p>
+        <div class="options">
+            <label><input type="radio" name="q17" value="A"> A. ATP</label>
+            <label><input type="radio" name="q17" value="B" data-correct="true"> B. NAD+ và FAD</label>
+            <label><input type="radio" name="q17" value="C"> C. CoA</label>
+            <label><input type="radio" name="q17" value="D"> D. cAMP</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** NAD+ (nicotinamid adenin dinucleotid) và FAD (flavin adenin dinucleotid) là hai coenzym chính nhận H và e- trong các phản ứng oxy hóa của Chu trình Krebs và thoái hóa Acid béo.
+        </div>
+    </div>
+
+    <div class="question" id="q18" data-level="N">
+        <p class="question-text">Câu 18 <span class="level level-N">N</span>: ATP được tạo ra chủ yếu ở đâu trong quá trình **Phosphoryl hóa oxy hóa**?</p>
+        <div class="options">
+            <label><input type="radio" name="q18" value="A"> A. Tế bào chất</label>
+            <label><input type="radio" name="q18" value="B" data-correct="true"> B. Màng trong ty thể</label>
+            <label><input type="radio" name="q18" value="C"> C. Chất nền ty thể</label>
+            <label><input type="radio" name="q18" value="D"> D. Màng ngoài ty thể</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Các phức hợp của Chuỗi hô hấp và ATP Synthase đều nằm trên **Màng trong ty thể**.
+        </div>
+    </div>
+
+    <div class="question" id="q19" data-level="N">
+        <p class="question-text">Câu 19 <span class="level level-N">N</span>: Hiện tượng **cảm ứng enzym** (tăng tốc độ tổng hợp hoặc hoạt động của enzym) thường gặp đối với hệ enzym nào?</p>
+        <div class="options">
+            <label><input type="radio" name="q19" value="A"> A. Enzym của Đường phân</label>
+            <label><input type="radio" name="q19" value="B" data-correct="true"> B. Hệ thống enzym chuyển hóa thuốc (Cytochrom P450)</label>
+            <label><input type="radio" name="q19" value="C"> C. Glycogen Synthase</label>
+            <label><input type="radio" name="q19" value="D"> D. Peptidase</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Hệ thống enzym chuyển hóa thuốc (MMFO, Cytochrom P450) có tính cảm ứng mạnh mẽ bởi các chất lạ (thuốc, chất độc), ví dụ Phenobarbital.
+        </div>
+    </div>
+
+    <div class="question" id="q20" data-level="N">
+        <p class="question-text">Câu 20 <span class="level level-N">N</span>: Sự thiếu hụt Vitamin B1 (Thiamin) sẽ gây ảnh hưởng nghiêm trọng nhất đến hoạt động của phức hợp đa enzym nào?</p>
+        <div class="options">
+            <label><input type="radio" name="q20" value="A"> A. Hexokinase</label>
+            <label><input type="radio" name="q20" value="B" data-correct="true"> B. Phức hợp Pyruvat Dehydrogenase</label>
+            <label><input type="radio" name="q20" value="C"> C. Lactate Dehydrogenase</label>
+            <label><input type="radio" name="q20" value="D"> D. Tyrosinase</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Vitamin B1 (dưới dạng TPP) là coenzym thiết yếu cho Phức hợp Pyruvat Dehydrogenase (chuyển Pyruvat thành Acetyl-CoA). Thiếu B1 gây ứ đọng Pyruvat và Acid Lactic.
+        </div>
+    </div>
+
+    <h2>II. THÔNG HIỂU (20 CÂU)</h2>
+
+    <div class="question" id="q21" data-level="TH">
+        <p class="question-text">Câu 21 <span class="level level-TH">TH</span>: Tại sao cơ chế điều hòa Enzym theo kiểu **dị lập thể** (Allosteric) lại hiệu quả hơn kiểu điều hòa cạnh tranh thông thường?</p>
+        <div class="options">
+            <label><input type="radio" name="q21" value="A"> A. Chất điều hòa liên kết với trung tâm hoạt động</label>
+            <label><input type="radio" name="q21" value="B"> B. Cơ chế này chỉ hoạt động khi có đủ ATP</label>
+            <label><input type="radio" name="q21" value="C" data-correct="true"> C. Chất điều hòa liên kết với vị trí khác, thay đổi nhanh chóng cấu hình của trung tâm hoạt động</label>
+            <label><input type="radio" name="q21" value="D"> D. Chỉ xảy ra với các enzym Hydrolase</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Điều hòa dị lập thể xảy ra khi chất điều hòa (modulator) gắn vào vị trí khác trung tâm hoạt động, gây biến đổi cấu hình nhanh chóng, điều chỉnh hoạt động enzym một cách tức thời và hiệu quả.
+        </div>
+    </div>
+
+    <div class="question" id="q22" data-level="TH">
+        <p class="question-text">Câu 22 <span class="level level-TH">TH</span>: Phân tử nào đóng vai trò là **chất truyền tin thứ hai (second messenger)** được tạo ra khi Hormon peptide (như Glucagon) liên kết với thụ thể trên màng tế bào?</p>
+        <div class="options">
+            <label><input type="radio" name="q22" value="A"> A. ATP</label>
+            <label><input type="radio" name="q22" value="B" data-correct="true"> B. cyclic AMP (cAMP)</label>
+            <label><input type="radio" name="q22" value="C"> C. Protein Kinase A (PKA)</label>
+            <label><input type="radio" name="q22" value="D"> D. GDP</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Glucagon kích hoạt Adenylyl cyclase, chuyển ATP thành **cAMP**. cAMP là chất truyền tin thứ hai, hoạt hóa PKA để truyền tín hiệu vào trong tế bào.
+        </div>
+    </div>
+
+    <div class="question" id="q23" data-level="TH">
+        <p class="question-text">Câu 23 <span class="level level-TH">TH</span>: Vai trò trực tiếp và cuối cùng của O2 trong chuỗi hô hấp tế bào là gì?</p>
+        <div class="options">
+            <label><input type="radio" name="q23" value="A"> A. Vận chuyển H+ qua màng</label>
+            <label><input type="radio" name="q23" value="B"> B. Kích hoạt ATP Synthase</label>
+            <label><input type="radio" name="q23" value="C" data-correct="true"> C. **Chất nhận điện tử cuối cùng** để tạo thành H2O</label>
+            <label><input type="radio" name="q23" value="D"> D. Oxy hóa NADH thành NAD+</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Oxy là chất nhận điện tử cuối cùng từ Cytochrom oxidase (phức hợp IV), sau đó kết hợp với H+ để tạo ra nước. Phản ứng này là động lực kéo toàn bộ chuỗi hô hấp.
+        </div>
+    </div>
+
+    <div class="question" id="q24" data-level="TH">
+        <p class="question-text">Câu 24 <span class="level level-TH">TH</span>: Tại sao sự tăng nhiệt độ cơ thể do sốt cao lại có thể làm tăng nguy cơ tử vong?</p>
+        <div class="options">
+            <label><input type="radio" name="q24" value="A"> A. Tăng tiêu thụ O2</label>
+            <label><input type="radio" name="q24" value="B" data-correct="true"> B. Gây **biến tính (denaturation)** và **giảm hoạt tính** của các enzym</label>
+            <label><input type="radio" name="q24" value="C"> C. Gây mất nước nghiêm trọng</label>
+            <label><input type="radio" name="q24" value="D"> D. Tăng nồng độ chất phá ghép</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Nhiệt độ quá cao (thường > 41-42 độ C) làm thay đổi cấu trúc không gian (biến tính) của protein enzym, gây giảm hoặc mất hoạt tính, làm rối loạn nghiêm trọng các phản ứng chuyển hóa.
+        </div>
+    </div>
+
+    <div class="question" id="q25" data-level="TH">
+        <p class="question-text">Câu 25 <span class="level level-TH">TH</span>: Sự khác biệt cơ bản về cơ chế tác dụng giữa Hormon steroid (như Cortisol) và Hormon peptide (như Insulin)?</p>
+        <div class="options">
+            <label><input type="radio" name="q25" value="A"> A. Peptide tác động chậm, Steroid tác động nhanh</label>
+            <label><input type="radio" name="q25" value="B" data-correct="true"> B. Steroid qua màng, tác động lên thụ thể nhân; Peptide qua thụ thể màng, dùng chất truyền tin thứ hai</label>
+            <label><input type="radio" name="q25" value="C"> C. Steroid điều hòa hoạt động enzym, Peptide điều hòa biểu hiện gen</label>
+            <label><input type="radio" name="q25" value="D"> D. Cả hai đều dùng cAMP</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Hormon Steroid tan trong lipid, đi qua màng và liên kết với thụ thể bên trong (nhân/bào tương) để điều hòa gen. Hormon Peptide tan trong nước, liên kết với thụ thể màng, cần chất truyền tin thứ hai (cAMP, IP3) để truyền tín hiệu.
+        </div>
+    </div>
+
+    <div class="question" id="q26" data-level="TH">
+        <p class="question-text">Câu 26 <span class="level level-TH">TH</span>: Tại sao Acetyl-CoA (sản phẩm từ Acid béo) không thể được sử dụng để tổng hợp Glucose (Tân tạo Glucose) ở động vật có vú?</p>
+        <div class="options">
+            <label><input type="radio" name="q26" value="A"> A. Acetyl-CoA không thể đi vào ty thể</label>
+            <label><input type="radio" name="q26" value="B" data-correct="true"> B. Phản ứng chuyển Pyruvat thành Acetyl-CoA là **bất thuận nghịch**</label>
+            <label><input type="radio" name="q26" value="C"> C. Acetyl-CoA không phải là chất có 3 carbon</label>
+            <label><input type="radio" name="q26" value="D"> D. Acetyl-CoA bị ức chế bởi NADH</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Vì Pyruvat Dehydrogenase xúc tác phản ứng bất thuận nghịch, Acetyl-CoA (2C) không thể chuyển ngược thành Pyruvat (3C), do đó không thể là tiền chất trực tiếp cho Tân tạo Glucose.
+        </div>
+    </div>
+
+    <div class="question" id="q27" data-level="TH">
+        <p class="question-text">Câu 27 <span class="level level-TH">TH</span>: Cơ chế gây độc của Cyanid (CN-) lên hô hấp tế bào là gì?</p>
+        <div class="options">
+            <label><input type="radio" name="q27" value="A"> A. Phá hủy ATP Synthase</label>
+            <label><input type="radio" name="q27" value="B" data-correct="true"> B. Ức chế mạnh Cytochrom oxidase, ngăn chặn sự truyền điện tử cuối cùng đến O2</label>
+            <label><input type="radio" name="q27" value="C"> C. Phá vỡ màng trong ty thể</label>
+            <label><input type="radio" name="q27" value="D"> D. Liên hợp với NADH</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Cyanid gắn vào $Fe^{3+}$ trong nhân Hem của Cytochrom a3 (phức hợp IV), ngăn chặn sự vận chuyển điện tử cuối cùng, làm tê liệt hô hấp tế bào.
+        </div>
+    </div>
+
+    <div class="question" id="q28" data-level="TH">
+        <p class="question-text">Câu 28 <span class="level level-TH">TH</span>: Vai trò của Carnitine trong chuyển hóa lipid là gì?</p>
+        <div class="options">
+            <label><input type="radio" name="q28" value="A"> A. Hoạt hóa Acid béo ở tế bào chất</label>
+            <label><input type="radio" name="q28" value="B" data-correct="true"> B. **Vận chuyển Acid béo** có chuỗi carbon dài qua màng trong ty thể</label>
+            <label><input type="radio" name="q28" value="C"> C. Tham gia vào quá trình tổng hợp Acid béo</label>
+            <label><input type="radio" name="q28" value="D"> D. Là chất trung gian của chu trình Krebs</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Acid béo phải được Carnitine vận chuyển vào ty thể (Carnitine Shuttle) trước khi được Beta-Oxy hóa.
+        </div>
+    </div>
+
+    <div class="question" id="q29" data-level="TH">
+        <p class="question-text">Câu 29 <span class="level level-TH">TH</span>: Hormon Adrenalin kích thích thoái hóa Glycogen ở cơ và gan thông qua cơ chế nào?</p>
+        <div class="options">
+            <label><input type="radio" name="q29" value="A"> A. Khử phosphoryl hóa Glycogen Phosphorylase</label>
+            <label><input type="radio" name="q29" value="B" data-correct="true"> B. Phosphoryl hóa và hoạt hóa Glycogen Phosphorylase</label>
+            <label><input type="radio" name="q29" value="C"> C. Hoạt hóa dị lập thể trực tiếp</label>
+            <label><input type="radio" name="q29" value="D"> D. Kích thích tổng hợp Glucose-6-phosphatase</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Adrenalin (thông qua cAMP và PKA) kích hoạt quá trình phosphoryl hóa, chuyển Glycogen Phosphorylase từ dạng không hoạt động (b) sang dạng hoạt động (a), thúc đẩy thoái hóa glycogen.
+        </div>
+    </div>
+
+    <div class="question" id="q30" data-level="TH">
+        <p class="question-text">Câu 30 <span class="level level-TH">TH</span>: Khi tế bào dư thừa năng lượng, sự điều hòa nào sẽ xảy ra với Chu trình Krebs?</p>
+        <div class="options">
+            <label><input type="radio" name="q30" value="A" data-correct="true"> A. ATP và NADH sẽ ức chế dị lập thể các enzym Citrate Synthase và Isocitrate Dehydrogenase</label>
+            <label><input type="radio" name="q30" value="B"> B. Tế bào tăng cường sử dụng Acetyl-CoA</label>
+            <label><input type="radio" name="q30" value="C"> C. Chu trình Krebs được tăng cường để tạo ra Acid béo</label>
+            <label><input type="radio" name="q30" value="D"> D. FAD được tăng tổng hợp</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án A:</span> **Giải thích:** ATP và NADH là sản phẩm của quá trình. Khi chúng tăng cao, chúng sẽ quay lại ức chế các enzym điều hòa chính của Chu trình Krebs để làm giảm tốc độ sản xuất năng lượng.
+        </div>
+    </div>
+
+    <div class="question" id="q31" data-level="TH">
+        <p class="question-text">Câu 31 <span class="level level-TH">TH</span>: Chất trung gian nào của chu trình Krebs cung cấp nguyên liệu cho tổng hợp nhân porphyrin (Hem)?</p>
+        <div class="options">
+            <label><input type="radio" name="q31" value="A"> A. Citrate</label>
+            <label><input type="radio" name="q31" value="B" data-correct="true"> B. Succinyl-CoA</label>
+            <label><input type="radio" name="q31" value="C"> C. alpha-Ketoglutarat</label>
+            <label><input type="radio" name="q31" value="D"> D. Oxaloacetat</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Succinyl-CoA kết hợp với Glycine để bắt đầu con đường tổng hợp nhân porphyrin của Hemoglobin (Hb) và Cytochrom.
+        </div>
+    </div>
+
+    <div class="question" id="q32" data-level="TH">
+        <p class="question-text">Câu 32 <span class="level level-TH">TH</span>: Vì sao hiện tượng **cảm ứng enzym** (ví dụ Cytochrom P450) lại gây ra hiện tượng **nhờn thuốc** khi dùng một loại thuốc nhất định (như Phenobarbital) lâu ngày?</p>
+        <div class="options">
+            <label><input type="radio" name="q32" value="A"> A. Do thuốc bị đào thải qua thận nhiều hơn</label>
+            <label><input type="radio" name="q32" value="B" data-correct="true"> B. **Tăng tốc độ chuyển hóa/phân hủy thuốc**, làm giảm nồng độ thuốc có tác dụng</label>
+            <label><input type="radio" name="q32" value="C"> C. Tế bào tăng cường tổng hợp thụ thể</label>
+            <label><input type="radio" name="q32" value="D"> D. Thuốc bị chuyển thành chất độc</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Cảm ứng enzym làm tăng tổng hợp enzym chuyển hóa thuốc. Khi dùng thuốc lâu ngày, enzym tăng lên, phân hủy thuốc nhanh hơn &rarr; cần liều cao hơn để đạt hiệu quả (nhờn thuốc).
+        </div>
+    </div>
+
+    <div class="question" id="q33" data-level="TH">
+        <p class="question-text">Câu 33 <span class="level level-TH">TH</span>: Hormon nào sau đây có khả năng hoạt động như một **chất phá ghép nhẹ** (uncoupler) làm tăng nhiệt độ và tăng chuyển hóa cơ bản?</p>
+        <div class="options">
+            <label><input type="radio" name="q33" value="A"> A. Insulin</label>
+            <label><input type="radio" name="q33" value="B" data-correct="true"> B. Hormon Thyroid (T3, T4)</label>
+            <label><input type="radio" name="q33" value="C"> C. Aldosteron</label>
+            <label><input type="radio" name="q33" value="D"> D. Glucagon</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** T3, T4 tăng cường tổng hợp và hoạt động của các protein phá ghép (như UCP) trong ty thể, làm giảm hiệu suất tạo ATP và tăng sản xuất nhiệt, dẫn đến tăng chuyển hóa cơ bản.
+        </div>
+    </div>
+
+    <div class="question" id="q34" data-level="TH">
+        <p class="question-text">Câu 34 <span class="level level-TH">TH</span>: Điều gì xảy ra đối với Gradient nồng độ H+ (Proton) trên màng ty thể khi có sự xuất hiện của chất phá ghép (ví dụ: DNP)?</p>
+        <div class="options">
+            <label><input type="radio" name="q34" value="A"> A. Gradient H+ tăng mạnh</label>
+            <label><input type="radio" name="q34" value="B"> B. H+ vẫn được bơm ra nhưng không thể quay lại</label>
+            <label><input type="radio" name="q34" value="C" data-correct="true"> C. Gradient H+ bị **giảm/mất đi** do H+ được vận chuyển ngược lại chất nền mà không qua ATP Synthase</label>
+            <label><input type="radio" name="q34" value="D"> D. Chuỗi hô hấp bị dừng lại</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Chất phá ghép tạo kênh/lối đi cho $H^+$ đi tắt qua màng ty thể mà không đi qua ATP Synthase, làm giảm chênh lệch nồng độ $H^+$ và phá vỡ động lực để tạo ATP.
+        </div>
+    </div>
+
+    <div class="question" id="q35" data-level="TH">
+        <p class="question-text">Câu 35 <span class="level level-TH">TH</span>: Cơ chế điều hòa ngược (Feedback Inhibition) bằng sản phẩm cuối (ví dụ: ATP ức chế PFK) có ý nghĩa lớn nhất là gì?</p>
+        <div class="options">
+            <label><input type="radio" name="q35" value="A"> A. Tăng tổng hợp protein</label>
+            <label><input type="radio" name="q35" value="B"> B. Kích thích tế bào tăng phân chia</label>
+            <label><input type="radio" name="q35" value="C" data-correct="true"> C. **Tiết kiệm năng lượng và nguyên liệu** bằng cách dừng sản xuất khi sản phẩm đã đủ</label>
+            <label><input type="radio" name="q35" value="D"> D. Tăng cường vận chuyển chất dinh dưỡng</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Đây là cơ chế điều hòa dị lập thể, giúp kiểm soát tốc độ phản ứng, ngăn chặn sự tích lũy sản phẩm không cần thiết và lãng phí năng lượng, nguyên liệu.
+        </div>
+    </div>
+
+    <div class="question" id="q36" data-level="TH">
+        <p class="question-text">Câu 36 <span class="level level-TH">TH</span>: Chất chống oxy hóa mạnh nhất được tạo ra nhờ con đường Hexose Monophosphat (HMP) Shunt, cần thiết cho sự bảo vệ Hồng cầu, là gì?</p>
+        <div class="options">
+            <label><input type="radio" name="q36" value="A"> A. ATP</label>
+            <label><input type="radio" name="q36" value="B"> B. Pyruvat</label>
+            <label><input type="radio" name="q36" value="C" data-correct="true"> C. NADPH</label>
+            <label><input type="radio" name="q36" value="D"> D. Glucuronic Acid</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** NADPH được tạo ra từ con đường HMP, sau đó được sử dụng bởi Glutathione Reductase để tái tạo Glutathione khử (GSH), bảo vệ hồng cầu khỏi các tác nhân oxy hóa.
+        </div>
+    </div>
+
+    <div class="question" id="q37" data-level="TH">
+        <p class="question-text">Câu 37 <span class="level level-TH">TH</span>: Vai trò sinh học chính của **Thromboxan** (một Eicosanoid) là gì?</p>
+        <div class="options">
+            <label><input type="radio" name="q37" value="A"> A. Giãn mạch</label>
+            <label><input type="radio" name="q37" value="B"> B. Kích thích sự co bóp ruột</label>
+            <label><input type="radio" name="q37" value="C" data-correct="true"> C. Điều hòa quá trình đông máu và **làm co mạch**</label>
+            <label><input type="radio" name="q37" value="D"> D. Gây dị ứng</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Thromboxan ($TXA_2$) chủ yếu được sản xuất bởi tiểu cầu, có tác dụng mạnh trong việc gây kết tập tiểu cầu và co mạch, tham gia điều hòa quá trình đông máu.
+        </div>
+    </div>
+
+    <div class="question" id="q38" data-level="TH">
+        <p class="question-text">Câu 38 <span class="level level-TH">TH</span>: Tính chất nào của Hemoglobin (Hb) được ứng dụng để tìm máu/hemoglobin trong các dịch sinh vật (phân, nước tiểu)?</p>
+        <div class="options">
+            <label><input type="radio" name="q38" value="A"> A. Khả năng vận chuyển O2</label>
+            <label><input type="radio" name="q38" value="B" data-correct="true"> B. Tính chất như **Peroxydase** (khả năng phân hủy H2O2)</label>
+            <label><input type="radio" name="q38" value="C"> C. Khả năng tạo MetHb</label>
+            <label><input type="radio" name="q38" value="D"> D. Tính chất đệm</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Hb có khả năng hoạt động như peroxydase, xúc tác phân hủy H2O2 tạo ra O2 hoạt động, O2 này oxy hóa chất chỉ thị màu giúp phát hiện sự có mặt của Hb.
+        </div>
+    </div>
+
+    <div class="question" id="q39" data-level="TH">
+        <p class="question-text">Câu 39 <span class="level level-TH">TH</span>: Sự hoạt động của Pyruvat Carboxylase (enzym đầu tiên của Tân tạo Glucose) bị hoạt hóa dị lập thể bởi chất nào?</p>
+        <div class="options">
+            <label><input type="radio" name="q39" value="A"> A. AMP</label>
+            <label><input type="radio" name="q39" value="B" data-correct="true"> B. Acetyl-CoA</label>
+            <label><input type="radio" name="q39" value="C"> C. Malate</label>
+            <label><input type="radio" name="q39" value="D"> D. Citrate</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Acetyl-CoA là chất hoạt hóa bắt buộc của Pyruvat Carboxylase. Khi Acetyl-CoA tăng (từ thoái hóa Lipid), nó kích hoạt Tân tạo Glucose để tạo Glucose mới.
+        </div>
+    </div>
+
+    <div class="question" id="q40" data-level="TH">
+        <p class="question-text">Câu 40 <span class="level level-TH">TH</span>: Sự thay đổi cấu trúc nào của Methemoglobin (MetHb) làm nó **không có khả năng** vận chuyển O2?</p>
+        <div class="options">
+            <label><input type="radio" name="q40" value="A"> A. Phân tử Globin bị biến tính</label>
+            <label><input type="radio" name="q40" value="B" data-correct="true"> B. Sắt (Fe) trong nhân Hem bị oxy hóa từ **Fe2+ thành Fe3+**</label>
+            <label><input type="radio" name="q40" value="C"> C. Sắt (Fe) bị khử từ Fe3+ thành Fe2+</label>
+            <label><input type="radio" name="q40" value="D"> D. Hemoglobin gắn Carbon Monoxide</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** MetHb có sắt ở trạng thái Fe3+ (Ferric), không có khả năng liên kết thuận nghịch với O2, làm mất chức năng vận chuyển oxy.
+        </div>
+    </div>
+    
+    <h2>III. VẬN DỤNG (10 CÂU)</h2>
+
+    <div class="question" id="q41" data-level="VD">
+        <p class="question-text">Câu 41 <span class="level level-VD">VD</span>: Bệnh nhân bị **Basedow** (cường giáp) thường có triệu chứng sợ nóng, ra mồ hôi và giảm cân. Cơ chế hóa sinh nào giải thích điều này?</p>
+        <div class="options">
+            <label><input type="radio" name="q41" value="A"> A. Tăng tổng hợp Insulin</label>
+            <label><input type="radio" name="q41" value="B" data-correct="true"> B. T3/T4 hoạt động như **chất phá ghép** nhẹ, giảm hiệu suất ATP, **tăng sản xuất nhiệt**</label>
+            <label><input type="radio" name="q41" value="C"> C. Tăng cường ức chế hô hấp tế bào</label>
+            <label><input type="radio" name="q41" value="D"> D. Tăng tích lũy Glycogen</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** T3, T4 tăng tổng hợp protein phá ghép trong ty thể, làm giảm hiệu suất tạo ATP, năng lượng giải phóng dưới dạng nhiệt (sợ nóng, ra mồ hôi) và tăng phân giải chất (giảm cân).
+        </div>
+    </div>
+
+    <div class="question" id="q42" data-level="VD">
+        <p class="question-text">Câu 42 <span class="level level-VD">VD</span>: Ngộ độc **Carbon Monoxide (CO)** gây tử vong vì lý do gì liên quan đến vận chuyển O2 và hô hấp tế bào?</p>
+        <div class="options">
+            <label><input type="radio" name="q42" value="A"> A. CO biến tính protein Hemoglobin</label>
+            <label><input type="radio" name="q42" value="B"> B. CO phá hủy ty thể</label>
+            <label><input type="radio" name="q42" value="C" data-correct="true"> C. CO cạnh tranh gắn với Hemoglobin (làm giảm vận chuyển O2) VÀ ức chế Cytochrom oxidase (ngăn sử dụng O2)</label>
+            <label><input type="radio" name="q42" value="D"> D. CO làm tăng Acid Lactic</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** CO gây độc kép: 1) Tăng ái lực gắn với Hb, tạo Carboxyhemoglobin, giảm khả năng vận chuyển O2. 2) Ức chế phức hợp IV (Cytochrom oxidase) trong ty thể, ngăn cản sử dụng O2.
+        </div>
+    </div>
+
+    <div class="question" id="q43" data-level="VD">
+        <p class="question-text">Câu 43 <span class="level level-VD">VD</span>: Tại sao **Acid lactic** được tạo ra trong cơ khi gắng sức lại có thể được gan chuyển ngược thành Glucose?</p>
+        <div class="options">
+            <label><input type="radio" name="q43" value="A"> A. Gan có enzym Lactase</label>
+            <label><input type="radio" name="q43" value="B" data-correct="true"> B. Gan có khả năng thực hiện **Tân tạo Glucose** (thông qua chu trình Cori) để biến Lactate thành Pyruvat rồi thành Glucose</label>
+            <label><input type="radio" name="q43" value="C"> C. Acid lactic đi thẳng vào chu trình Krebs</label>
+            <label><input type="radio" name="q43" value="D"> D. Acid lactic bị biến đổi thành Acid béo</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Chu trình Cori mô tả việc Lactate từ cơ được vận chuyển đến gan, gan sử dụng năng lượng từ thoái hóa Acid béo để chuyển Lactate thành Pyruvat rồi tổng hợp Glucose mới (Tân tạo Glucose) để trả lại cho máu.
+        </div>
+    </div>
+
+    <div class="question" id="q44" data-level="VD">
+        <p class="question-text">Câu 44 <span class="level level-VD">VD</span>: Trong bệnh lý nhồi máu cơ tim, tại sao việc đo lường hoạt tính của các enzym như **CK-MB (Creatine Kinase isoenzym MB)** lại có giá trị chẩn đoán?</p>
+        <div class="options">
+            <label><input type="radio" name="q44" value="A"> A. CK-MB chỉ có trong tế bào máu</label>
+            <label><input type="radio" name="q44" value="B"> B. CK-MB được tăng cường tổng hợp khi cơ tim thiếu O2</label>
+            <label><input type="radio" name="q44" value="C" data-correct="true"> C. CK-MB là **isozym đặc hiệu cho cơ tim**, giải phóng vào máu khi tế bào cơ tim hoại tử</label>
+            <label><input type="radio" name="q44" value="D"> D. CK-MB giúp tổng hợp ATP cho cơ tim</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Khi tế bào cơ tim bị tổn thương (hoại tử), enzym nội bào đặc hiệu (isozym) của nó như CK-MB sẽ bị rò rỉ vào máu, giúp xác định mức độ tổn thương cơ tim.
+        </div>
+    </div>
+
+    <div class="question" id="q45" data-level="VD">
+        <p class="question-text">Câu 45 <span class="level level-VD">VD</span>: Một bệnh nhân dùng thuốc chống động kinh **Phenobarbital** kéo dài. Khi dùng thêm một loại thuốc khác được chuyển hóa bởi hệ Cytochrom P450, điều gì có khả năng xảy ra với hiệu quả của thuốc mới?</p>
+        <div class="options">
+            <label><input type="radio" name="q45" value="A"> A. Tăng hiệu quả do enzym P450 bị ức chế</label>
+            <label><input type="radio" name="q45" value="B" data-correct="true"> B. **Giảm hiệu quả** do Phenobarbital **cảm ứng** P450 làm **tăng tốc độ chuyển hóa** thuốc mới</label>
+            <label><input type="radio" name="q45" value="C"> C. Không thay đổi hiệu quả</label>
+            <label><input type="radio" name="q45" value="D"> D. Tăng tính độc của thuốc mới</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Phenobarbital là chất cảm ứng enzym P450 mạnh. Nó làm tăng tổng hợp P450, khiến các thuốc khác được P450 chuyển hóa sẽ bị phân hủy nhanh hơn, giảm nồng độ hoạt chất trong máu và giảm hiệu quả.
+        </div>
+    </div>
+
+    <div class="question" id="q46" data-level="VD">
+        <p class="question-text">Câu 46 <span class="level level-VD">VD</span>: Tác dụng của chất ức chế chuỗi hô hấp ở **Vị trí I** (ví dụ: Rotenon) là gì đối với sự hình thành ATP và nồng độ NADH trong ty thể?</p>
+        <div class="options">
+            <label><input type="radio" name="q46" value="A"> A. ATP giảm, NADH giảm</label>
+            <label><input type="radio" name="q46" value="B"> B. ATP tăng, NADH giảm</label>
+            <label><input type="radio" name="q46" value="C" data-correct="true"> C. ATP giảm nghiêm trọng, NADH **tích lũy** (ứ đọng)</label>
+            <label><input type="radio" name="q46" value="D"> D. ATP không đổi, NADH giảm</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Ức chế Vị trí I (NADH Dehydrogenase) làm NADH không thể nhả điện tử, dẫn đến **NADH tích lũy** (ứ đọng). Sự truyền điện tử bị chặn lại, không tạo gradient $H^+$, do đó **ATP giảm** nghiêm trọng.
+        </div>
+    </div>
+
+    <div class="question" id="q47" data-level="VD">
+        <p class="question-text">Câu 47 <span class="level level-VD">VD</span>: Sốt cao kéo dài có thể gây ngộ độc do protein/enzym bị biến tính. Để điều trị hạ sốt, nguyên tắc hoạt động của thuốc hạ sốt (ví dụ: Paracetamol) thường là gì?</p>
+        <div class="options">
+            <label><input type="radio" name="q47" value="A"> A. Ức chế Hormon T3, T4</label>
+            <label><input type="radio" name="q47" value="B" data-correct="true"> B. **Ức chế tổng hợp Prostaglandin** ở trung tâm điều nhiệt, thiết lập lại ngưỡng nhiệt độ bình thường</label>
+            <label><input type="radio" name="q47" value="C"> C. Kích thích chất phá ghép</label>
+            <label><input type="radio" name="q47" value="D"> D. Tăng cường thải nhiệt qua da</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Sốt do các chất gây sốt (pyrogen) kích thích tạo Prostaglandin ($PGE_2$) ở vùng dưới đồi, làm tăng ngưỡng nhiệt độ. Paracetamol ức chế COX, giảm $PGE_2$ và đưa ngưỡng nhiệt độ về bình thường.
+        </div>
+    </div>
+
+    <div class="question" id="q48" data-level="VD">
+        <p class="question-text">Câu 48 <span class="level level-VD">VD</span>: Trong trạng thái đói, mô mỡ giải phóng Acid béo và Glycerol. Trong hai cơ chất này, cơ chất nào đi vào **Tân tạo Glucose** và cơ chất nào cung cấp **Năng lượng** chính cho quá trình này?</p>
+        <div class="options">
+            <label><input type="radio" name="q48" value="A"> A. Cả hai đều đi vào Tân tạo Glucose</label>
+            <label><input type="radio" name="q48" value="B"> B. Cả hai đều cung cấp năng lượng</label>
+            <label><input type="radio" name="q48" value="C" data-correct="true"> C. **Glycerol** là tiền chất Tân tạo Glucose; **Acid béo** cung cấp năng lượng (thông qua Acetyl-CoA và Krebs)</label>
+            <label><input type="radio" name="q48" value="D"> D. Acid béo là tiền chất Tân tạo Glucose, Glycerol cung cấp năng lượng</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Glycerol (3C) có thể được chuyển thành Dihydroxyaceton Phosphate (chất trung gian Đường phân/Tân tạo Glucose). Acid béo tạo Acetyl-CoA, Acetyl-CoA không tạo Glucose nhưng đi vào Krebs, cung cấp ATP cho quá trình Tân tạo Glucose tiêu tốn năng lượng.
+        </div>
+    </div>
+
+    <div class="question" id="q49" data-level="VD">
+        <p class="question-text">Câu 49 <span class="level level-VD">VD</span>: Giả sử một chất độc (X) làm giảm hoạt tính của toàn bộ các Enzym Thủy phân (Hydrolase). Điều gì sẽ xảy ra với quá trình tiêu hóa thức ăn?</p>
+        <div class="options">
+            <label><input type="radio" name="q49" value="A"> A. Chỉ tiêu hóa Glucid bị ảnh hưởng</label>
+            <label><input type="radio" name="q49" value="B"> B. Chỉ tổng hợp protein bị dừng lại</label>
+            <label><input type="radio" name="q49" value="C" data-correct="true"> C. Sự **tiêu hóa** và **hấp thu** tất cả các chất dinh dưỡng lớn (Glucid, Lipid, Protid) bị **giảm sút** nghiêm trọng</label>
+            <label><input type="radio" name="q49" value="D"> D. Chỉ ảnh hưởng đến hô hấp tế bào</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án C:</span> **Giải thích:** Các enzym tiêu hóa (Amylase, Lipase, Peptidase) chủ yếu thuộc nhóm **Hydrolase**. Việc giảm hoạt tính của chúng sẽ làm giảm khả năng cắt nhỏ các chất dinh dưỡng lớn thành các đơn vị hấp thu được.
+        </div>
+    </div>
+
+    <div class="question" id="q50" data-level="VD">
+        <p class="question-text">Câu 50 <span class="level level-VD">VD</span>: Khi nồng độ ADP trong ty thể tăng cao (dấu hiệu cần năng lượng), điều gì xảy ra với tốc độ Chuỗi hô hấp và ATP Synthase?</p>
+        <div class="options">
+            <label><input type="radio" name="q50" value="A"> A. Chuỗi hô hấp bị ức chế, ATP Synthase bị ức chế</label>
+            <label><input type="radio" name="q50" value="B" data-correct="true"> B. Cả Chuỗi hô hấp và ATP Synthase đều được **hoạt hóa** để tăng tốc độ tạo ATP</label>
+            <label><input type="radio" name="q50" value="C"> C. Chuỗi hô hấp được hoạt hóa, nhưng ATP Synthase bị ức chế</label>
+            <label><input type="radio" name="q50" value="D"> D. Cả hai đều không bị ảnh hưởng</label>
+        </div>
+        <div class="explanation-box">
+            <span class="answer-key">Đáp án B:</span> **Giải thích:** Sự tăng ADP hoạt hóa mạnh mẽ quá trình Phosphoryl hóa oxy hóa (còn gọi là điều hòa theo nhu cầu năng lượng). Nhu cầu chuyển ADP thành ATP kéo theo việc tăng cường sử dụng $H^+$, kéo theo sự vận chuyển điện tử trong chuỗi hô hấp để bơm $H^+$.
+        </div>
+    </div>
+
+    <div class="button-group">
+        <button class="grade-button" onclick="gradeQuiz()">CHẤM ĐIỂM VÀ XEM KẾT QUẢ</button>
+        <button class="reset-button" onclick="resetQuiz()">LÀM LẠI BÀI</button>
+    </div>
+
+    <script>
+        function gradeQuiz() {
+            const allQuestions = document.querySelectorAll('.question');
+            const totalQuestions = allQuestions.length; // 50 câu
+            let correctCount = 0;
+            const scorePerQuestion = 10 / totalQuestions;
+            
+            // Lấy tất cả nút chấm điểm và vô hiệu hóa/thay đổi trạng thái
+            const gradeButtons = document.querySelectorAll('.grade-button');
+            gradeButtons.forEach(btn => {
+                btn.textContent = 'ĐÃ HOÀN TẤT CHẤM ĐIỂM';
+                btn.style.backgroundColor = '#28a745'; 
+            });
+
+
+            // 1. Chấm điểm và Đánh dấu
+            allQuestions.forEach((question, index) => {
+                const qName = `q${index + 1}`;
+                const selectedOption = question.querySelector(`input[name="${qName}"]:checked`);
+                const correctAnswerEl = question.querySelector('input[data-correct="true"]');
+                const explanationBox = question.querySelector('.explanation-box');
+                
+                // Reset kiểu dáng cũ
+                question.style.border = '1px solid #c8e6c9';
+                question.querySelectorAll('label').forEach(label => {
+                    label.style.backgroundColor = 'transparent';
+                    // Đảm bảo không xóa border của label thường nếu nó không phải là đáp án đúng
+                    if (!label.classList.contains('correct-answer-user') && !label.classList.contains('incorrect-answer-user')) {
+                         label.style.border = '1px solid #e0e0e0';
+                    }
+                    label.classList.remove('correct-answer-user', 'incorrect-answer-user');
+                });
+
+                // Đảm bảo hiển thị giải thích
+                if (explanationBox) {
+                    explanationBox.style.display = 'block';
+                }
+                
+                let isCorrect = false;
+
+                if (selectedOption) {
+                    // Kiểm tra nếu câu trả lời được chọn là đúng
+                    if (selectedOption.hasAttribute('data-correct')) {
+                        correctCount++;
+                        isCorrect = true;
+                    } 
+                    
+                    // Đánh dấu câu trả lời của người dùng
+                    selectedOption.closest('label').classList.add(isCorrect ? 'correct-answer-user' : 'incorrect-answer-user');
+                    
+                    // Thiết lập viền hộp câu hỏi
+                    question.style.border = isCorrect ? '2px solid #28a745' : '2px solid #dc3545';
+                    
+                } else {
+                    // Nếu không chọn
+                    question.style.border = '1px dashed #6c757d'; // Viền mờ cho câu bỏ qua
+                }
+                
+                // Luôn luôn đánh dấu đáp án đúng (mặc dù người dùng chọn sai/bỏ qua)
+                if (correctAnswerEl) {
+                    // Nếu người dùng trả lời sai hoặc bỏ qua, đánh dấu đáp án đúng
+                    const correctLabel = correctAnswerEl.closest('label');
+                    if (!correctLabel.classList.contains('correct-answer-user')) {
+                        correctLabel.style.backgroundColor = '#d4edda'; // Nền xanh nhạt cho đáp án đúng
+                        correctLabel.style.border = '2px solid #28a745';
+                    }
+                }
+            });
+
+            // 2. Tính điểm và Hiển thị kết quả
+            const finalScore = (correctCount * scorePerQuestion).toFixed(2); // Làm tròn 2 chữ số thập phân
+            const resultDiv = document.getElementById('result');
+
+            resultDiv.innerHTML = `
+                <p>✅ **KẾT QUẢ CỦA BẠN** ✅</p>
+                <p>Số câu trả lời đúng: <span style="color: #28a745;">${correctCount}</span> / ${totalQuestions}</p>
+                <p>Điểm số (Thang 10): <span style="color: #8b0000; font-size: 1.5em;">${finalScore}</span> điểm</p>
+                <p style="font-size: 0.9em; margin-top: 15px; font-weight: normal; color: #666;">
+                    *Đáp án đúng (có nền xanh nhạt) và lời giải đã được hiển thị bên dưới mỗi câu hỏi.
+                </p>
+            `;
+            resultDiv.style.display = 'block';
+
+            // Cuộn lên để người dùng thấy kết quả
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            // Reset tất cả radio buttons
+            const allRadios = document.querySelectorAll('input[type="radio"]');
+            allRadios.forEach(radio => {
+                radio.checked = false;
+            });
+
+            // Reset tất cả question styles và ẩn giải thích
+            const allQuestions = document.querySelectorAll('.question');
+            allQuestions.forEach(question => {
+                question.style.border = '1px solid #c8e6c9';
+                question.querySelectorAll('label').forEach(label => {
+                    label.style.backgroundColor = 'transparent';
+                    label.style.border = '1px solid #e0e0e0';
+                    label.classList.remove('correct-answer-user', 'incorrect-answer-user');
+                });
+                const explanationBox = question.querySelector('.explanation-box');
+                if (explanationBox) {
+                    explanationBox.style.display = 'none';
+                }
+            });
+
+            // Ẩn vùng kết quả
+            document.getElementById('result').style.display = 'none';
+
+            // Reset button text và style
+            const gradeButtons = document.querySelectorAll('.grade-button');
+            gradeButtons.forEach(btn => {
+                btn.textContent = 'CHẤM ĐIỂM VÀ XEM KẾT QUẢ';
+                btn.style.backgroundColor = '#007bff';
+                btn.disabled = false;
+            });
+
+             // Cuộn lên đầu trang
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</div>
+</body>
+</html>
